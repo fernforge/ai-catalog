@@ -1,0 +1,57 @@
+{
+  "name": "ai-catalog",
+  "version": "0.1.0",
+  "description": "Build, validate, discover, and resolve ai-catalog.json files for the Agentic Resource Discovery (ARD) spec. TypeScript, zero runtime deps.",
+  "keywords": [
+    "ai-catalog",
+    "agentic-resource-discovery",
+    "ard",
+    "well-known",
+    "ai-agents",
+    "agent-discovery",
+    "mcp",
+    "a2a",
+    "agent-card"
+  ],
+  "license": "Apache-2.0",
+  "author": "fernforge",
+  "homepage": "https://github.com/fernforge/ai-catalog#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fernforge/ai-catalog.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fernforge/ai-catalog/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "bin": {
+    "ai-catalog": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "npm run build && node --test --experimental-strip-types test/*.test.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}
