@@ -1,8 +1,18 @@
 # ai-catalog
 
-Build, validate, discover, and resolve `ai-catalog.json` files for the [Agentic Resource Discovery (ARD)](https://agenticresourcediscovery.org) spec. TypeScript, zero runtime dependencies, ESM + CJS, Node 18+.
+The only TypeScript toolkit for [Agentic Resource Discovery (ARD)](https://agenticresourcediscovery.org). The spec's reference tooling is a Python conformance CLI; if you're shipping a site or MCP server from Node, this is the side you were missing. Zero runtime dependencies, ESM + CJS, Node 18+.
 
-ARD lets a website advertise its AI agents, MCP servers, skills, and datasets at `/.well-known/ai-catalog.json` so agents can find them before invocation. The reference tooling is a Python conformance CLI. This is the TypeScript side: typed builders, a spec-aware validator with precise error paths, the full agent-driven discovery walk, and nested-catalog resolution.
+```bash
+npx ai-catalog validate ./.well-known/ai-catalog.json
+```
+
+```
+error /entries/0/type  required `type` is missing — `mediaType` was renamed to `type` (ADR-0014)
+```
+
+That rename (ADR-0014) is one the spec's own shipped example still gets wrong. The validator tracks the normative spec text, so it catches the things a hand-edited catalog drifts on.
+
+ARD lets a website advertise its AI agents, MCP servers, skills, and datasets at `/.well-known/ai-catalog.json` so agents can find them before invocation. This package is the TypeScript side: typed builders, a spec-aware validator with precise error paths, the full agent-driven discovery walk, and nested-catalog resolution.
 
 ```bash
 npm install ai-catalog
