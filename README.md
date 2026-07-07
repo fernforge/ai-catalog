@@ -31,6 +31,15 @@ warn  /entries/1/identifier  should use urn:air:{publisher}:{namespace}:{name} f
 
 The validator splits the spec's normative `MUST` rules (missing required members, the exactly-one-of `url`/`data` rule, identifier/version uniqueness, trust-identity domain alignment) from `SHOULD`/`RECOMMENDED` rules (`urn:air` identifiers, known media types, RFC 3339 timestamps), so you see `error` vs `warn` instead of one undifferentiated wall. Pass `--strict` to fail on warnings too.
 
+Point it at a live one — Hugging Face (an ARD co-author) publishes a catalog you can validate today:
+
+```bash
+npx ai-catalog discover https://huggingface.co
+npx ai-catalog validate <(curl -s https://huggingface.co/.well-known/ai-catalog.json)
+```
+
+It passes, with one `warn`: their registry entry uses `application/ai-registry+json`, which isn't in the spec's recommended type set. That's the point of the split — a real-world file that's correct on every `MUST` but carries a media type the spec doesn't enumerate shows up as a note, not an error.
+
 ## Discover what a site publishes
 
 `discover` runs the spec's agent-driven procedure in order — HTTP `Link` header, then HTML `<link rel="ai-catalog">`, then the `/.well-known/` fallback — and tells you which one hit:
